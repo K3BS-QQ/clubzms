@@ -1,0 +1,2129 @@
+/* ==============================
+   GLOBAL
+============================== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  background: linear-gradient(135deg, #1a1c2e, #0d0f1a);
+  color: #e5e9f0;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+#sidebar {
+  width: 60px;
+  background: rgba(20, 22, 40, 0.85);
+  backdrop-filter: blur(15px);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  transition: width 0.28s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sidebar:hover {
+  width: 220px;
+}
+
+/* Sidebar header */
+.sidebar-header {
+  text-align: center;
+  padding: 18px 8px 8px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+.logo-icon {
+  font-size: 20px;
+  min-width: 28px;
+  text-align: center;
+  color: #ecf0f1;
+}
+.logo-text {
+  font-weight: bold;
+  color: #ecf0f1;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  white-space: nowrap;
+}
+#sidebar:hover .logo-text {
+  opacity: 1;
+}
+.sidebar-header .role {
+  font-size: 12px;
+  margin-top: 6px;
+  color: rgba(236,240,241,0.85);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#sidebar:hover .sidebar-header .role {
+  opacity: 1;
+}
+
+/* Sidebar nav */
+.label {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  white-space: nowrap;
+}
+#sidebar:hover .label {
+  opacity: 1;
+}
+#sidebar nav {
+  padding: 6px 8px;
+}
+#sidebar nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 10px;
+  margin: 6px 0;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+#sidebar nav button i {
+  font-size: 18px;
+  min-width: 24px;
+  text-align: center;
+}
+#sidebar nav button.active,
+#sidebar nav button:hover {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  box-shadow: 0 0 12px rgba(100, 149, 237, 0.6);
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 10px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+#user-info {
+  font-size: 14px;
+  color: #ecf0f1;
+  text-align: center;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  width: 100%;
+}
+#sidebar:hover #user-info {
+  opacity: 1;
+}
+#logout-btn {
+  background: #e74c3c;
+  border: none;
+  padding: 8px 10px;
+  width: 100%;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+#logout-btn:hover {
+  background: #c0392b;
+  box-shadow: 0 0 10px rgba(231, 76, 60, 0.6);
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+#content {
+  margin-left: 60px;
+  padding: 22px;
+  flex: 1;
+  transition: margin-left 0.28s ease;
+  box-sizing: border-box;
+}
+#sidebar:hover ~ #content {
+  margin-left: 220px;
+}
+header h1 {
+  font-size: 22px;
+  margin: 6px 0 18px 0;
+  color: #fff;
+}
+
+/* ==============================
+   CARDS
+============================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 20px;
+  color: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(138, 43, 226, 0.4);
+}
+
+/* Stat card */
+.card.stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card.stat i {
+  font-size: 34px;
+  color: #00f2fe;
+}
+.card.stat h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+/* Club card */
+.card.club {
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card.club:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+}
+.club-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 15px;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+}
+.club-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.club-logo img {
+  border-radius: 50%;
+  background: none !important;
+  box-shadow: none !important;
+  transition: box-shadow 0.4s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.club-logo img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.7),
+              0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.card.club h3 {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+}
+.card.club p {
+  font-size: 14px;
+  color: #bbb;
+  flex-grow: 1;
+  margin-bottom: 15px;
+}
+.card.club .members {
+  font-weight: 600;
+  color: #00f2fe;
+  font-size: 14px;
+}
+
+/* ==============================
+   MODAL
+============================== */
+
+/* ==========================
+   Modal Box
+========================== */
+.modal-box {
+  background: #1e1f2e;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  width: 400px;
+  max-width: 90%;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-box h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+/* ==========================
+   Modal Overlay
+========================== */
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+/* Modal Content */
+.modal-content {
+  background: rgba(20, 20, 40, 0.95);
+  border-radius: 20px;
+  overflow: hidden; /* keeps everything inside rounded edges */
+  padding: 20px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.modal-content h3 {
+  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #d1d5db;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background: #2a2d3e;
+  color: #fff;
+  font-size: 14px;
+}
+
+.form-control:focus {
+  outline: none;
+  border: 1px solid #6366f1;
+  background: #33354a;
+}
+
+/* Buttons */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.btn.cancel {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn.cancel:hover {
+  background: #dc2626;
+}
+
+.btn.save {
+  background: #6366f1;
+  color: #fff;
+}
+
+.btn.save:hover {
+  background: #4f46e5;
+}
+
+
+/* ==========================
+   Animation
+========================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==============================
+   FORMS
+============================== */
+#edit-account-form label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 12px;
+  display: block;
+  color: #bbb;
+}
+#edit-account-form input,
+#edit-account-form select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #2a2a3b;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s ease-in-out;
+}
+#edit-account-form input:focus,
+#edit-account-form select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 8px rgba(108,99,255,0.6);
+}
+
+/* Club Edit Modal Styling (same as Account Modal) */
+#edit-club-form label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 12px;
+  display: block;
+  color: #bbb;
+}
+
+#edit-club-form input,
+#edit-club-form select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #2a2a3b;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s ease-in-out;
+}
+
+#edit-club-form input:focus,
+#edit-club-form select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 8px rgba(108,99,255,0.6);
+}
+
+/* ======================
+   Accounts Management Layout
+====================== */
+.account-form {
+  background: #1e1e2f;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.account-form input,
+.account-form select {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #2a2a3d;
+  color: #fff;
+  font-size: 14px;
+}
+.account-form input::placeholder {
+  color: #aaa;
+}
+.account-form .btn-add {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #4a90e2;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.account-form .btn-add:hover {
+  background: #357ab8;
+}
+
+/* ======================
+   Search + Filters
+====================== */
+.account-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+  gap: 12px;
+}
+.account-filters input {
+  flex: 2;
+  padding: 10px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #2a2a3d;
+  color: #fff;
+}
+.account-filters select {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #2a2a3d;
+  color: #fff;
+}
+
+/* ========================
+   Inline Form
+======================== */
+.inline-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #1e1e2f;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.inline-form input,
+.inline-form select {
+  background: #2c2c3c;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  color: #fff;
+  min-width: 180px;
+}
+.inline-form input:focus,
+.inline-form select:focus {
+  border-color: #6c5ce7;
+  outline: none;
+  background: #35354a;
+}
+.inline-form .btn-add {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.inline-form .btn-add:hover {
+  background: #2563eb;
+}
+
+/* ========================
+   Member Search & Filters
+======================== */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  align-items: center;
+}
+#member-search {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #1e1e2f;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+#member-search::placeholder {
+  color: #aaa;
+}
+#member-search:focus {
+  border-color: #4a90e2;
+  background: #2a2a3d;
+}
+
+/* Role filter dropdown */
+#role-filter {
+  background: #1e1e2f;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+#role-filter:hover {
+  border-color: #4a90e2;
+}
+#role-filter:focus {
+  border-color: #4a90e2;
+  background: #2a2a3d;
+}
+
+/* ==============================
+   ACTION BUTTONS (Copied from Accounts)
+============================== */
+.action-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Edit button */
+.edit-btn {
+  background: #6c63ff;
+  color: #fff;
+}
+.edit-btn:hover {
+  background: #5848d9;
+  box-shadow: 0 0 10px rgba(108,99,255,0.7);
+}
+
+/* Delete button */
+.delete-btn {
+  background: #dc3545;
+  color: #fff;
+}
+.delete-btn:hover {
+  background: #b52a37;
+  box-shadow: 0 0 10px rgba(220,53,69,0.7);
+}
+
+/* Disable button */
+.disable-btn {
+  background: #ffc107;
+  color: #212529;
+}
+.disable-btn:hover {
+  background: #e0a800;
+  box-shadow: 0 0 10px rgba(255,193,7,0.7);
+}
+
+/* Enable button */
+.enable-btn {
+  background: #28a745;
+  color: #fff;
+}
+.enable-btn:hover {
+  background: #1e7e34;
+  box-shadow: 0 0 10px rgba(40,167,69,0.7);
+}
+
+/* ==============================
+   Action Buttons (Match Accounts)
+============================== */
+/* ==============================
+   ACTION BUTTONS (Unified Style)
+   Matches Account Management
+============================== */
+
+/* Base styles for all action buttons */
+.btn-edit,
+.btn-delete,
+.btn-status,
+.edit-btn,
+.delete-btn,
+.enable-btn,
+.disable-btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 20px; /* pill shape */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* EDIT (purple) */
+.btn-edit,
+.edit-btn {
+  background: #6c63ff;
+}
+.btn-edit:hover,
+.edit-btn:hover {
+  background: #5848d9;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(108,99,255,0.3),
+              0 0 12px rgba(108,99,255,0.6);
+}
+
+/* DELETE (red) */
+.btn-delete,
+.delete-btn {
+  background: #e74c3c;
+}
+.btn-delete:hover,
+.delete-btn:hover {
+  background: #c0392b;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(231,76,60,0.3),
+              0 0 12px rgba(231,76,60,0.6);
+}
+
+/* ENABLE (green) */
+.btn-enable,
+.enable-btn {
+  background: #27ae60;
+}
+.btn-enable:hover,
+.enable-btn:hover {
+  background: #1e874b;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(39,174,96,0.3),
+              0 0 12px rgba(39,174,96,0.6);
+}
+
+/* DISABLE (orange) */
+.btn-disable,
+.disable-btn {
+  background: #f39c12;
+  color: #fff;
+}
+.btn-disable:hover,
+.disable-btn:hover {
+  background: #d68910;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(243,156,18,0.3),
+              0 0 12px rgba(243,156,18,0.6);
+}
+
+/* Button container (keeps spacing) */
+.account-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+
+/* Cancel button */
+.btn-cancel {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: #c0392b;
+}
+
+/* Save button */
+.btn-save {
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn-save:hover {
+  background: #574bdb;
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #1e2235;
+  padding: 20px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* ==============================
+   Club Info Modal
+============================== */
+#clubModal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);      /* 🔥 Frosted glass blur */
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+#clubModal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#clubModal .modal-content {
+  position: relative;
+  background: rgba(30,31,43,0.95); /* Slight transparency for glass effect */
+  color: #e5e9f0;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+
+  /* animation */
+  transform: translateY(-40px) scale(0.95);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.25, 1.25, 0.5, 1);
+}
+
+#clubModal.show .modal-content {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Close button */
+#clubModal .close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 26px;
+  cursor: pointer;
+  color: #aaa;
+  transition: color 0.2s;
+}
+#clubModal .close:hover {
+  color: #fff;
+}
+
+/* Club Logo */
+#clubModal img {
+  max-width: 120px;
+  display: block;
+  margin: 10px auto 20px;
+  border-radius: 50%;
+  border: 2px solid #444;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Member list */
+#clubModal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #2a2b3d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#clubModal th, #clubModal td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #444;
+}
+
+#clubModal th {
+  background: #33354a;
+  color: #e5e9f0;
+  font-weight: 600;
+}
+
+#clubModal td {
+  color: #ddd;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* ✨ Hover effect */
+#clubModal tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+#clubModal tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ==============================
+   Responsive
+============================== */
+@media (max-width: 600px) {
+  #clubModal .modal-content {
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  #clubModal img {
+    max-width: 80px;
+  }
+
+  #clubModal th, #clubModal td {
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================
+   Files Modal Styling
+========================== */
+#files-modal .modal-content {
+  width: 600px;
+  max-height: 80vh;
+  background: #1f2235;
+  border-radius: 12px;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+#files-modal h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+/* Upload form */
+#upload-file-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#upload-file-form input[type="file"] {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #2a2e44;
+  color: #ddd;
+}
+
+#upload-file-form .btn-save {
+  background: #6366f1;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.2s;
+}
+#upload-file-form .btn-save:hover {
+  background: #4f46e5;
+}
+
+/* File list */
+#files-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-row {
+  background: #2b2f48;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: 0.2s;
+}
+
+.file-row:hover {
+  background: #34395a;
+}
+
+.file-row a {
+  color: #60a5fa;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.file-row a:hover {
+  text-decoration: underline;
+}
+
+.file-row small {
+  color: #aaa;
+  font-size: 12px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+.file-row .btn-delete {
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.file-row .btn-delete:hover {
+  background: #dc2626;
+}
+
+/* Modal close button */
+#files-modal .btn-cancel {
+  margin-top: 15px;
+  background: #6b7280;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.2s;
+}
+#files-modal .btn-cancel:hover {
+  background: #4b5563;
+}
+
+/* File icon */
+.file-icon {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+/* Specific colors for file types */
+.file-icon.pdf { color: #ef4444; }      /* Red for PDFs */
+.file-icon.image { color: #22c55e; }   /* Green for images */
+.file-icon.doc { color: #3b82f6; }     /* Blue for Word docs */
+.file-icon.xls { color: #16a34a; }     /* Green for Excel */
+.file-icon.ppt { color: #eab308; }     /* Yellow for PowerPoint */
+.file-icon.txt { color: #9ca3af; }     /* Gray for text files */
+.file-icon.other { color: #f97316; }   /* Orange fallback */
+
+/* Files */
+.btn-files {
+  background: #10b981; /* nice green to stand out */
+  color: #fff;
+  border: none;
+  outline: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-subclubs {
+  display: inline-block;
+  background-color: #00bfa5; /* teal color */
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px; /* same rounded style as others */
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-subclubs:hover {
+  background-color: #009e8a;
+  transform: translateY(-2px);
+}
+
+
+/* ==============================
+   SUB-CLUBS SECTION
+============================== */
+.subclubs-container {
+  margin-top: 10px;
+  padding: 10px 15px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.subclubs-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Sub-Club Item */
+.subclub-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-top: 8px;
+  transition: 0.3s ease;
+}
+
+.subclub-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(3px);
+}
+
+/* Sub-Club Text */
+.subclub-info {
+  color: #e5e9f0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Sub-Club Buttons */
+.subclub-item .btn-edit {
+  background-color: #6366f1;
+}
+
+.subclub-item .btn-delete {
+  background-color: #ef4444;
+}
+
+.subclub-item .btn-files {
+  background-color: #22c55e;
+}
+
+.subclub-item button {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+.subclub-item button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.btn-files:hover {
+  background: #059669; /* darker green */
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.8); /* glowing effect */
+}
+
+/* ===============================
+   Member List Table
+================================= */
+/* Member List Table */
+.member-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.member-table thead {
+  display: none; /* Hide header */
+}
+
+.member-table tbody tr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: #1e1f2e;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.member-table tbody tr:hover {
+  background: #2b2d3e;
+  transform: translateY(-2px);
+}
+
+.member-table td {
+  padding: 6px 12px;
+}
+
+
+/* Role badges */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.role-badge i {
+  font-size: 14px;
+}
+
+/* Specific roles */
+.role-adviser { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+.role-president {background: linear-gradient(135deg, #6a11cb, #2575fc); }
+
+
+.role-vp-internal { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+.role-vp-ex { background: linear-gradient(135deg, #8e44ad, #663399); }
+
+.role-secretary { background: linear-gradient(135deg, #16a085, #1abc9c); }
+.role-assistant-secretary { background: linear-gradient(135deg, #1abc9c, #48c9b0); }
+
+.role-treasurer { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+.role-assistant-treasurer { background: linear-gradient(135deg, #2ecc71, #58d68d); }
+
+.role-business-manager { background: linear-gradient(135deg, #e67e22, #d35400); }
+.role-assistant-business-manager { background: linear-gradient(135deg, #d35400, #e74c3c); }
+
+.role-pio { background: linear-gradient(135deg, #3498db, #2980b9); }
+.role-historian { background: linear-gradient(135deg, #34495e, #2c3e50); }
+
+.role-music-material { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+.role-music-coordinator { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+
+.role-spirit-leader { background: linear-gradient(135deg, #ff6f61, #e74c3c); }
+.role-social-coordinator { background: linear-gradient(135deg, #e84393, #d63031); }
+
+.role-program-coordinator { background: linear-gradient(135deg, #2980b9, #3498db); }
+.role-refreshment-coordinator { background: linear-gradient(135deg, #f1c40f, #f39c12); }
+
+.role-technical-head { background: linear-gradient(135deg, #2c3e50, #34495e); }
+.role-quality-assurance { background: linear-gradient(135deg, #27ae60, #16a085); }
+
+.role-multimedia-officer { background: linear-gradient(135deg, #e91e63, #c2185b); }
+.role-social-media { background: linear-gradient(135deg, #00bcd4, #0097a7); }
+
+.role-club-manager { background: linear-gradient(135deg, #f39c12, #d35400); }
+.role-event-manager { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+.role-logistic-officer { background: linear-gradient(135deg, #2ecc71, #1abc9c); }
+
+.role-pr-officer { background: linear-gradient(135deg, #2980b9, #1f618d); }
+.role-documentation { background: linear-gradient(135deg, #7f8c8d, #95a5a6); }
+
+.role-auditor { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.role-member { background: linear-gradient(135deg, #7f8c8d, #636e72); }
+
+/* ================================
+   Modal Member Table Styling
+================================ */
+#modalMemberTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #1e1f2f;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Table Header */
+#modalMemberTable thead {
+  background: linear-gradient(135deg, #3a3b4f, #2a2b3c);
+}
+/* Sticky Header */
+#modalMemberTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(135deg, #3a3b4f, #2a2b3c);
+}
+
+
+/* Table Rows */
+#modalMemberTable tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.2s ease;
+}
+#modalMemberTable tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Table Cells */
+#modalMemberTable td {
+  padding: 10px 15px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+/* Empty/Loading Row */
+#modalMemberTable td[colspan] {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+/* ================================
+   Role Badge (connected to your JS)
+================================ */
+/* ================================
+   Role Badge Neon Effect
+================================ */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 6px rgba(77, 166, 255, 0.5);
+  animation: fadeGlowIn 0.6s ease forwards;
+}
+
+
+.role-badge:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 12px rgba(77, 166, 255, 0.9), 0 0 24px rgba(77, 166, 255, 0.5);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+
+/* Limit height of member list */
+.modal-member-list {
+  max-height: 350px;   /* adjust as you like */
+  overflow-y: auto;
+  border-radius: 12px;
+}
+
+/* ================================
+   Custom Scrollbar for Modal List
+================================ */
+.modal-member-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-member-list::-webkit-scrollbar-track {
+  background: #1a1c2e;
+  border-radius: 10px;
+}
+
+.modal-member-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #4da6ff, #005f99);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.modal-member-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #66ccff, #0077b6);
+}
+
+/* Firefox scrollbar */
+.modal-member-list {
+  scrollbar-width: thin;
+  scrollbar-color: #4da6ff #1a1c2e;
+}
+
+/* ================================
+   Fade + Glow Animation
+================================ */
+@keyframes fadeGlowIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+    box-shadow: 0 0 10px rgba(77,166,255,0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 6px rgba(77,166,255,0.4);
+  }
+}
+
+/* Style for names */
+.modal-member-list table tbody td:first-child {
+  font-weight: 600;
+  color: #f8f9fa;
+  padding: 10px;
+  letter-spacing: 0.3px;
+  font-size: 15px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Subtle glow on hover */
+.modal-member-list table tbody td:first-child:hover {
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(0, 123, 255, 0.6);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+/* --- Tablets --- */
+@media (max-width: 1024px) {
+  #sidebar {
+    width: 200px;
+  }
+  #sidebar:hover {
+    width: 200px;
+  }
+  #content {
+    margin-left: 200px;
+  }
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  /* Sidebar hidden by default on mobile */
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: -220px;
+    width: 200px;
+    height: 100%;
+    flex-direction: column;
+    background: rgba(20, 22, 35, 0.98);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    transition: left 0.3s ease;
+    z-index: 1001;
+    padding-top: 60px; /* space for top bar */
+  }
+  #sidebar.show {
+    left: 0;
+  }
+  #sidebar nav {
+    flex-direction: column;
+  }
+
+  /* Top bar with hamburger */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: rgba(20, 22, 35, 0.98);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 1002;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hamburger {
+    cursor: pointer;
+    font-size: 24px;
+    color: #fff;
+  }
+
+  /* Hide sidebar text */
+  .logo-text,
+  #user-info,
+  .label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  /* Push content below topbar */
+  #content {
+    margin: 70px 0 0 0;
+    padding: 16px;
+  }
+
+  /* Cards stack */
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Forms & filters stack */
+  .account-form,
+  .inline-form,
+  .account-filters,
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Tables responsive */
+  .member-table,
+  #modalMemberTable {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-spacing: 0;
+    border-collapse: collapse;
+  }
+  .member-table th,
+  #modalMemberTable th {
+    position: sticky;
+    top: 0;
+    background: #1f2235;
+    z-index: 2;
+  }
+  .member-table td,
+  #modalMemberTable td {
+    white-space: nowrap;
+  }
+
+  /* Modals scale */
+  .modal-content,
+  #clubModal .modal-content,
+  #files-modal .modal-content {
+    width: 95%;
+    max-width: 95%;
+    margin: 10px auto;
+  }
+}
+
+/* --- Extra small devices --- */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 18px;
+  }
+  .card h2 {
+    font-size: 20px;
+  }
+  .card p {
+    font-size: 13px;
+  }
+  .btn, .btn-add {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+.member-list {
+  margin-top: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;   /* just enough for scrollbar */
+}
+
+.member-list {
+  box-sizing: border-box;
+  padding: 0 6px 0 2px; /* space for scrollbar */
+}
+
+
+.member-list {
+  scrollbar-gutter: stable both-edges; /* modern browsers */
+}
+
+
+/* Add spacing inside */
+.member-item {
+  margin: 8px 6px;  /* left-right margin prevents cutoff */
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+}
+/* Each member row */
+.member-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.member-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.08);
+}
+
+/* Custom scrollbar (dark theme) */
+.member-list::-webkit-scrollbar {
+  width: 6px;
+}
+.member-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.member-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+}
+.member-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+#reports {
+  margin-top: 140px; /* adjust until you're happy */
+}
+
+#reports h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #f1f1f1;
+}
+
+
+
+
+.report-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.2s ease;
+}
+
+.report-btn:hover {
+  background: #2980b9;
+  transform: scale(1.05);
+}
+
+/* ==============================
+   Reports & Export Styling
+============================== */
+.report-card {
+  background: #1e1f2f;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  margin-top: 20px;
+}
+
+.report-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #f5f5f5;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.report-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.report-row label {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.report-row select,
+.report-row input[type="date"] {
+  background: #2a2b3d;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.report-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.report-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #2d89ef;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.report-btn:hover {
+  background: #1b5fbf;
+}
+
+.report-btn.secondary {
+  background: #555;
+}
+
+.report-btn.secondary:hover {
+  background: #444;
+}
+
+.report-results {
+  margin-top: 20px;
+  padding: 15px;
+  background: #2a2b3d;
+  border-radius: 10px;
+}
+
+.report-results ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.report-results li {
+  margin: 4px 0;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+/* ==============================
+   Report Table Styling
+============================== */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: #1a1c2e;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.report-table thead {
+  background: #2d2f45;
+}
+
+.report-table th, 
+.report-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+  color: #ddd;
+}
+
+.report-table th {
+  font-weight: 600;
+  color: #fff;
+}
+
+.report-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.report-table .placeholder {
+  text-align: center;
+  color: #aaa;
+  font-style: italic;
+}
+
+.card img,
+.card .club-logo {
+  pointer-events: none;
+}
+
+/* === 🌀 SUB-CLUB CAROUSEL STYLING (Responsive + Perfect Circles) === */
+#modalSubClubs {
+  position: relative;
+  margin-top: 25px;
+  padding: 10px 0 25px 0;
+  overflow: hidden;
+}
+
+#modalSubClubs h3 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Carousel wrapper */
+/* carousel should be scrollable (JS uses scrollLeft) */
+.subclub-carousel {
+  display: flex;
+  gap: 20px;
+  padding: 10px 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* hide firefox scrollbar */
+}
+.subclub-carousel::-webkit-scrollbar { display: none; }
+
+
+#modalSubClubs:hover .subclub-carousel {
+  animation-play-state: paused;
+}
+
+/* 🧭 Smooth Back-and-Forth Animation (desktop default) */
+@keyframes bounceScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Adjust bounce distance for smaller screens */
+@media (max-width: 900px) {
+  @keyframes bounceScroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-30%);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  @keyframes bounceScroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-15%);
+    }
+  }
+}
+
+/* Individual card */
+.subclub-item {
+  flex: 0 0 auto;
+  width: 170px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(15px) scale(0.97);
+  animation: fadeSlideIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Perfectly circular logos */
+.subclub-logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1; /* ensures perfect circle */
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: glowPulse 4s ease-in-out infinite alternate;
+}
+
+/* Hover effects */
+.subclub-item:hover .subclub-logo {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px var(--accent-color, #00e1ff);
+  border-color: var(--accent-color, #00e1ff);
+}
+
+.subclub-item span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  color: #ddd;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+/* Arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+#modalSubClubs:hover .carousel-arrow {
+  opacity: 1;
+}
+
+.carousel-arrow.left {
+  left: 5px;
+}
+
+.carousel-arrow.right {
+  right: 5px;
+}
+
+.carousel-arrow:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--accent-color, #00e1ff);
+}
+
+/* Responsive resizing */
+@media (max-width: 600px) {
+  .subclub-item {
+    width: 130px;
+  }
+
+  .subclub-logo {
+    width: 110px;
+    height: 110px;
+  }
+
+  .carousel-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+  }
+}
+
+/* === ✨ Sub-Club Animation Effects === */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Glow pulse while visible */
+@keyframes glowPulse {
+  from {
+    box-shadow: 0 0 10px rgba(0, 225, 255, 0.25);
+  }
+  to {
+    box-shadow: 0 0 25px rgba(0, 225, 255, 0.5);
+  }
+}
+
+
+/* ==========================
+   SUB CLUB - MINIMAL STYLE
+========================== */
+
+.subclub-minimal-card {
+  background: #161a26;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 4px solid var(--accent-color, #2f80ed);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.subclub-minimal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color-hover, #4fa8ff);
+  box-shadow: 0 4px 12px rgba(47, 128, 237, 0.15);
+}
+
+.subclub-info {
+  flex: 1;
+  color: #e8ecf3;
+}
+
+.subclub-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.subclub-icon {
+  font-size: 1.4rem;
+  opacity: 0.9;
+}
+
+.subclub-info h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  color: #f5f7fb;
+}
+
+.subclub-info p {
+  margin: 6px 0 10px;
+  font-size: 0.9rem;
+  color: #a6b0c3;
+}
+
+.subclub-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: #8b97ad;
+}
+
+.subclub-meta .status {
+  text-transform: capitalize;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.subclub-meta .status.active {
+  background: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
+}
+
+.subclub-meta .status.inactive {
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}
+
+.subclub-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-minimal {
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: white;
+  transition: background 0.2s ease;
+}
+
+.btn-minimal.edit {
+  background: #2f80ed;
+}
+
+.btn-minimal.delete {
+  background: #e74c3c;
+}
+
+.btn-minimal:hover {
+  opacity: 0.85;
+}
+
+/* Accent color options */
+.subclub-minimal-card:nth-child(1) { --accent-color: #2f80ed; }
+.subclub-minimal-card:nth-child(2) { --accent-color: #9b51e0; }
+.subclub-minimal-card:nth-child(3) { --accent-color: #27ae60; }
+.subclub-minimal-card:nth-child(4) { --accent-color: #e67e22; }
